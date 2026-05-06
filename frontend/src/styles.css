@@ -156,8 +156,23 @@ input { font-family: inherit; outline: none; border: none; background: none; col
   color: var(--text);
   font-weight: 700;
   letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
 }
 .statusbar .brand b { color: var(--accent); }
+.statusbar .brand-home {
+  cursor: pointer;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.statusbar .brand-home:hover {
+  background: var(--surface);
+}
+.statusbar .brand-home:hover > span:first-child { opacity: 1 !important; color: var(--accent); }
 .statusbar .crumb { color: var(--dim); }
 .statusbar .crumb b { color: var(--text); font-weight: 600; }
 .statusbar .right { margin-left: auto; display: flex; gap: 18px; align-items: center; }

@@ -9,6 +9,7 @@ export default function TopBar({
   loading,
   onConnect,
   onDisconnect,
+  onHome,
 }) {
   const [time, setTime] = useState(new Date());
   useEffect(() => {
@@ -19,9 +20,22 @@ export default function TopBar({
   const mm = String(time.getUTCMinutes()).padStart(2, "0");
   const ss = String(time.getUTCSeconds()).padStart(2, "0");
 
+  const brand = <>N°<b>WHISPERER</b></>;
+
   return (
     <div className="statusbar">
-      <span className="brand">N°<b>WHISPERER</b></span>
+      {onHome ? (
+        <button
+          className="brand brand-home"
+          onClick={onHome}
+          title="Back to home"
+        >
+          <span style={{ marginRight: 4, opacity: 0.6 }}>←</span>
+          {brand}
+        </button>
+      ) : (
+        <span className="brand">{brand}</span>
+      )}
       <span className="crumb">
         {crumbs.map((c, i) => (
           <span key={i}>{i > 0 && " / "}{c.b ? <b>{c.label}</b> : c.label}</span>

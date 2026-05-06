@@ -23,6 +23,7 @@ export default function Game({
   loading,
   onConnect,
   onDisconnect,
+  onHome,
   onRoundDone,
   setStatus,
   setError,
@@ -116,6 +117,7 @@ export default function Game({
           loading={loading}
           onConnect={onConnect}
           onDisconnect={onDisconnect}
+          onHome={onHome}
         />
         <main style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <span className="cursor-blink mono" style={{ color: "var(--muted)" }}>LOADING QUESTION</span>
@@ -140,6 +142,7 @@ export default function Game({
         loading={loading}
         onConnect={onConnect}
         onDisconnect={onDisconnect}
+        onHome={onHome}
       />
       <main
         style={{

@@ -10,7 +10,7 @@ function parseValue(v) {
   return Number.isFinite(n) ? n : null;
 }
 
-export default function Reveal({ roomId, address, xp, room, roundIdx, loading, onConnect, onDisconnect, onNext }) {
+export default function Reveal({ roomId, address, xp, room, roundIdx, loading, onConnect, onDisconnect, onHome, onNext }) {
   const total = (room?.questions || []).length || 5;
   const isFinal = roundIdx + 1 >= total;
   const result = room?.round_results?.[String(roundIdx)];
@@ -63,6 +63,7 @@ export default function Reveal({ roomId, address, xp, room, roundIdx, loading, o
           loading={loading}
           onConnect={onConnect}
           onDisconnect={onDisconnect}
+          onHome={onHome}
         />
         <main style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <span className="cursor-blink mono" style={{ color: "var(--muted)" }}>WAITING ON ORACLE</span>
@@ -85,6 +86,7 @@ export default function Reveal({ roomId, address, xp, room, roundIdx, loading, o
         loading={loading}
         onConnect={onConnect}
         onDisconnect={onDisconnect}
+        onHome={onHome}
       />
       <main style={{ flex: 1, padding: "40px 48px", display: "flex", flexDirection: "column", gap: 32 }}>
         <div>

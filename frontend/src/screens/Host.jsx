@@ -5,7 +5,7 @@ import { categoryForWeek } from "../data/categories.js";
 
 const randomCode = () => Math.random().toString(36).slice(2, 8).toUpperCase();
 
-export default function Host({ address, xp, loading, onConnect, onDisconnect, onBack, onCreated, setStatus, setError }) {
+export default function Host({ address, xp, loading, onConnect, onDisconnect, onHome, onBack, onCreated, setStatus, setError }) {
   const [roomId, setRoomId] = useState(randomCode);
   const [pending, setPending] = useState(false);
   const weekId = getWeekId();
@@ -37,6 +37,7 @@ export default function Host({ address, xp, loading, onConnect, onDisconnect, on
         loading={loading}
         onConnect={onConnect}
         onDisconnect={onDisconnect}
+        onHome={onHome}
       />
       <main
         style={{

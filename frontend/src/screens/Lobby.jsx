@@ -12,6 +12,7 @@ export default function Lobby({
   loading,
   onConnect,
   onDisconnect,
+  onHome,
   onStart,
   onRefresh,
   onBack,
@@ -31,6 +32,7 @@ export default function Lobby({
         loading={loading}
         onConnect={onConnect}
         onDisconnect={onDisconnect}
+        onHome={onHome}
       />
       <main
         style={{

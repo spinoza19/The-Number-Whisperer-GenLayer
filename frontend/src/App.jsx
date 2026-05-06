@@ -178,6 +178,7 @@ export default function App() {
     loading,
     onConnect: handleConnect,
     onDisconnect: handleDisconnect,
+    onHome: goHome,
   };
 
   return (

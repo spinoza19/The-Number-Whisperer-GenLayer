@@ -46,6 +46,7 @@ export default function Final({ roomId, address, xp, loading, onConnect, onDisco
         loading={loading}
         onConnect={onConnect}
         onDisconnect={onDisconnect}
+        onHome={onHome}
       />
       {showConfetti && <Confetti count={80} />}
       <main
