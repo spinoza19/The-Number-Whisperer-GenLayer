@@ -182,7 +182,7 @@ export default function Home({ address, xp, weekId, loading, onConnect, onDiscon
                 </div>
               ) : (
                 <div style={{ padding: "20px 14px", color: "var(--muted)", fontSize: 13, textAlign: "center" }}>
-                  Connect MetaMask to see your XP.
+                  Connect your wallet to see your XP.
                 </div>
               )}
             </Panel>

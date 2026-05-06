@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { connectMetaMask, disconnect } from "./chain.js";
+import { connectWallet, disconnect } from "./chain.js";
 import {
   joinRoom,
   startGame,
@@ -57,7 +57,7 @@ export default function App() {
     setLoading(true);
     setError("");
     try {
-      const addr = await connectMetaMask();
+      const addr = await connectWallet();
       setAddress(addr);
       const xpVal = await getPlayerXp(addr);
       setXp(Number(xpVal));

@@ -19,8 +19,8 @@ export function getWriteClient() {
 export function getConnectedAddress() { return _connectedAddress; }
 export function isConnected() { return !!_connectedAddress; }
 
-export async function connectMetaMask() {
-  if (!window.ethereum) throw new Error("MetaMask machi installed. Please install it.");
+export async function connectWallet() {
+  if (!window.ethereum) throw new Error("No wallet detected. Please install a Web3 wallet.");
 
   try {
     await window.ethereum.request({
@@ -36,7 +36,7 @@ export async function connectMetaMask() {
   } catch { /* continue even if add fails */ }
 
   const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
-  if (!accounts?.length) throw new Error("No accounts found in MetaMask");
+  if (!accounts?.length) throw new Error("No accounts found in wallet");
 
   _connectedAddress = accounts[0];
   _writeClient = createClient({ chain: CHAIN, provider: window.ethereum, account: _connectedAddress });

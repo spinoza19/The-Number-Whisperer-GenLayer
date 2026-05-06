@@ -48,7 +48,7 @@ cd frontend
 npm run dev
 ```
 
-Open the URL Vite prints, click **CONNECT WALLET** in the top-right (MetaMask), and
+Open the URL Vite prints, click **CONNECT WALLET** in the top-right, and
 either **HOST A NEW ROOM** or paste a room code to join.
 
 ## Game flow

@@ -58,7 +58,7 @@ export async function canPlayThisWeek(address, category, weekId) {
 
 async function submitTx(functionName, args, onStatus) {
   const client = getWriteClient();
-  onStatus?.("Confirm in MetaMask…");
+  onStatus?.("Confirm in your wallet…");
   const hash = await client.writeContract({ address: ADDR, functionName, args });
   onStatus?.("Transaction sent! Confirming on-chain…");
   return hash;
